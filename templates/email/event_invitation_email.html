@@ -1,0 +1,75 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}You're Invited to {{ invitation.event.title }} — {{ site_name }}{% endblock %}
+
+{% block header %}You've been invited to an event{% endblock %}
+{% block header_icon %}✉️{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi{% if recipient_name %} <strong>{{ recipient_name }}</strong>{% endif %},
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        <strong>{{ invitation.invited_by.get_full_name|default:invitation.invited_by.email }}</strong>
+        has invited you to join the following event as a
+        <strong style="color:#1d4ed8;">{{ invitation.role }}</strong>.
+    </p>
+
+    <!-- Event Info Card -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Event Details</p>
+                <p style="margin:0 0 12px;font-size:20px;font-weight:700;color:#1e293b;">{{ invitation.event.title }}</p>
+
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td style="padding:4px 0;font-size:14px;color:#475569;width:20px;">📅</td>
+                        <td style="padding:4px 0;font-size:14px;color:#475569;">
+                            {{ invitation.event.start_datetime|date:"l, F j, Y" }} at {{ invitation.event.start_datetime|date:"g:i A" }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:4px 0;font-size:14px;color:#475569;width:20px;">🏷️</td>
+                        <td style="padding:4px 0;font-size:14px;color:#475569;">
+                            Your role: <strong>{{ invitation.role }}</strong>
+                        </td>
+                    </tr>
+                    {% if invitation.event.short_description %}
+                    <tr>
+                        <td style="padding:8px 0 0;font-size:14px;color:#64748b;" colspan="2">
+                            {{ invitation.event.short_description }}
+                        </td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CTA Button -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="border-radius:8px;background-color:#1d4ed8;">
+                <a href="{{ accept_url }}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">
+                    Accept Invitation →
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Expiry notice -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:20px;">
+        <tr>
+            <td style="background-color:#fefce8;border-left:4px solid #facc15;border-radius:0 6px 6px 0;padding:12px 16px;">
+                <p style="margin:0;font-size:14px;color:#713f12;line-height:1.6;">
+                    ⏰ This invitation expires on <strong>{{ invitation.expires_at|date:"M j, Y g:i A" }} UTC</strong>.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        If you were not expecting this invitation or believe it was sent in error, you can ignore this email.
+    </p>
+{% endblock %}

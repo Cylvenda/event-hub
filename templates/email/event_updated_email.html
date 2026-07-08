@@ -1,0 +1,75 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}Event Update: {{ event.title }} — {{ site_name }}{% endblock %}
+
+{% block header %}An event you joined has been updated{% endblock %}
+{% block header_icon %}📢{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi <strong>{{ user.first_name|default:user.email }}</strong>,
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        The organizer has made updates to the event you are registered for. Please review the latest details below.
+    </p>
+
+    <!-- Event Info Card -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Updated Event</p>
+                <p style="margin:0 0 16px;font-size:20px;font-weight:700;color:#1e293b;">{{ event.title }}</p>
+
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">📅</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            {{ event.start_datetime|date:"l, F j, Y" }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">🕐</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            {{ event.start_datetime|date:"g:i A" }} – {{ event.end_datetime|date:"g:i A" }} UTC
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">📍</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            Status: <strong>{{ event.get_status_display }}</strong>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- What changed -->
+    {% if changes %}
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px 24px;">
+                <p style="margin:0 0 12px;font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;">What changed</p>
+                {% for change in changes %}
+                <p style="margin:0 0 6px;font-size:14px;color:#334155;line-height:1.6;">• {{ change }}</p>
+                {% endfor %}
+            </td>
+        </tr>
+    </table>
+    {% endif %}
+
+    <!-- CTA -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="border-radius:8px;background-color:#1d4ed8;">
+                <a href="{{ event_url }}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">
+                    View Event →
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        If you have concerns about this update, please contact the event organizer directly.
+    </p>
+{% endblock %}

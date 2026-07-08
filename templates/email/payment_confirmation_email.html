@@ -1,0 +1,79 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}Payment Confirmed — {{ site_name }}{% endblock %}
+
+{% block header %}Payment received{% endblock %}
+{% block header_icon %}💳{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi <strong>{{ user.first_name|default:user.email }}</strong>,
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        Your payment has been processed successfully. Here's a summary of your transaction.
+    </p>
+
+    <!-- Receipt Card -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Payment Receipt</p>
+
+                <!-- Row: Event -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-bottom:1px solid #dbeafe;padding-bottom:12px;margin-bottom:12px;">
+                    <tr>
+                        <td style="font-size:13px;color:#64748b;">Event</td>
+                        <td align="right" style="font-size:14px;font-weight:600;color:#1e293b;">{{ event.title }}</td>
+                    </tr>
+                </table>
+                <!-- Row: Amount -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-bottom:1px solid #dbeafe;padding-bottom:12px;margin-bottom:12px;">
+                    <tr>
+                        <td style="font-size:13px;color:#64748b;">Amount Paid</td>
+                        <td align="right" style="font-size:18px;font-weight:700;color:#1d4ed8;">{{ payment.currency }} {{ payment.amount }}</td>
+                    </tr>
+                </table>
+                <!-- Row: Reference -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-bottom:1px solid #dbeafe;padding-bottom:12px;margin-bottom:12px;">
+                    <tr>
+                        <td style="font-size:13px;color:#64748b;">Reference No.</td>
+                        <td align="right" style="font-size:13px;font-weight:600;color:#334155;font-family:'Courier New',Courier,monospace;">{{ payment.reference }}</td>
+                    </tr>
+                </table>
+                <!-- Row: Date -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td style="font-size:13px;color:#64748b;">Date</td>
+                        <td align="right" style="font-size:13px;color:#334155;">{{ payment.created_at|date:"M j, Y g:i A" }} UTC</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Status badge -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#f0fdf4;border-left:4px solid #4ade80;border-radius:0 6px 6px 0;padding:12px 16px;">
+                <p style="margin:0;font-size:14px;color:#14532d;line-height:1.6;">
+                    ✅ Payment status: <strong>Confirmed</strong>
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CTA -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="border-radius:8px;background-color:#1d4ed8;">
+                <a href="{{ event_url }}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">
+                    View Event →
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        Please keep this email as your receipt. If you have any payment concerns, contact our support team.
+    </p>
+{% endblock %}

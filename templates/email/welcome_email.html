@@ -1,0 +1,62 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}Welcome to {{ site_name }}{% endblock %}
+
+{% block header %}Welcome to {{ site_name }}!{% endblock %}
+{% block header_icon %}🎉{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi <strong>{{ user.first_name|default:user.email }}</strong>,
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        Your account has been created successfully. We're excited to have you on board.
+        You can now explore events, connect with organizers, and manage your participation all in one place.
+    </p>
+
+    <!-- What you can do -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#eff6ff;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.08em;">What you can do</p>
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td style="padding:6px 0;font-size:14px;color:#334155;line-height:1.6;">
+                            ✅ &nbsp; Discover and register for events
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 0;font-size:14px;color:#334155;line-height:1.6;">
+                            ✅ &nbsp; Get invited as a speaker, volunteer, or staff
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 0;font-size:14px;color:#334155;line-height:1.6;">
+                            ✅ &nbsp; Manage your tickets and check-ins
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 0;font-size:14px;color:#334155;line-height:1.6;">
+                            ✅ &nbsp; Track payments and notifications
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CTA Button -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="border-radius:8px;background-color:#1d4ed8;">
+                <a href="{{ login_url }}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">
+                    Get Started →
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        If you did not create this account, please contact our support team immediately.
+    </p>
+{% endblock %}

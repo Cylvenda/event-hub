@@ -1,0 +1,70 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}Registration Confirmed — {{ event.title }}{% endblock %}
+
+{% block header %}You're registered!{% endblock %}
+{% block header_icon %}✅{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi <strong>{{ user.first_name|default:user.email }}</strong>,
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        Your registration for the event below has been confirmed. We look forward to seeing you there!
+    </p>
+
+    <!-- Event Info Card -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Event Details</p>
+                <p style="margin:0 0 16px;font-size:20px;font-weight:700;color:#1e293b;">{{ event.title }}</p>
+
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">📅</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            {{ event.start_datetime|date:"l, F j, Y" }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">🕐</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            {{ event.start_datetime|date:"g:i A" }} – {{ event.end_datetime|date:"g:i A" }} UTC
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">🎫</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            Role: <strong>{{ membership.get_role_display }}</strong>
+                        </td>
+                    </tr>
+                    {% if event.category %}
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">🏷️</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            Category: {{ event.category.name }}
+                        </td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CTA Button -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="border-radius:8px;background-color:#1d4ed8;">
+                <a href="{{ event_url }}" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">
+                    View Event →
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        You can manage your registration from your dashboard at any time.
+        If you have questions, reach out to the event organizer.
+    </p>
+{% endblock %}

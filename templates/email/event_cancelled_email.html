@@ -1,0 +1,61 @@
+{% extends "email/base_email.html" %}
+
+{% block title %}Event Cancelled: {{ event.title }} — {{ site_name }}{% endblock %}
+
+{% block header %}An event has been cancelled{% endblock %}
+{% block header_icon %}❌{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1e293b;">
+        Hi <strong>{{ user.first_name|default:user.email }}</strong>,
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#475569;">
+        We regret to inform you that the following event has been <strong>cancelled</strong> by the organizer.
+    </p>
+
+    <!-- Cancelled Event Card -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:24px;">
+                <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#dc2626;font-weight:700;">Cancelled Event</p>
+                <p style="margin:0 0 16px;font-size:20px;font-weight:700;color:#1e293b;text-decoration:line-through;opacity:0.7;">{{ event.title }}</p>
+
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;width:24px;">📅</td>
+                        <td style="padding:5px 0;font-size:14px;color:#475569;">
+                            Was scheduled for {{ event.start_datetime|date:"l, F j, Y" }}
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Reason (optional) -->
+    {% if cancellation_reason %}
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px 24px;">
+                <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;">Reason provided by organizer</p>
+                <p style="margin:0;font-size:14px;color:#334155;line-height:1.7;">{{ cancellation_reason }}</p>
+            </td>
+        </tr>
+    </table>
+    {% endif %}
+
+    <!-- Refund notice -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:28px;">
+        <tr>
+            <td style="background-color:#fefce8;border-left:4px solid #facc15;border-radius:0 6px 6px 0;padding:12px 16px;">
+                <p style="margin:0;font-size:14px;color:#713f12;line-height:1.6;">
+                    💳 If you made a payment for this event, a refund will be processed within <strong>5–10 business days</strong>.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin:0;font-size:14px;line-height:1.7;color:#94a3b8;">
+        We apologize for the inconvenience. You can explore other upcoming events on our platform.
+    </p>
+{% endblock %}
